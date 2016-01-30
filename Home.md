@@ -1,1 +1,3 @@
-Welcome to the TyLauncher wiki!
+## Development
+
+[[Build TyLauncher on Windows]]
