@@ -11,14 +11,46 @@
 - Download and install [Qt libraries 5.5.0 for Windows (VS 2013, 633 M)](http://download.qt.io/archive/qt/5.5/5.5.0/qt-opensource-windows-x86-msvc2013-5.5.0.exe)
 - Download and install [Visual Studio C++ 2013 Express](https://www.microsoft.com/en-us/download/details.aspx?id=44914)
 
+### Append `PATH` environment
+
+After the standard installation append the following line to your `PATH` environment variable: `;C:\Qt\Qt5.5.0\5.5\msvc2013\bin;C:\Qt\Qt5.5.0\Tools\QtCreator\bin`
+
 ---
 
-## Make
+## Makefiles
+
+### Generating Makefiles
 
 1. clone the repository: `git clone https://github.com/luckytianyiyan/TyLauncher.git`
-2. use Qt Creator open `TyLauncher/src` folder
+2. change into the local copy of the repository: `cd TyLauncher`
+3. create a new folder e.g. build and change into this directory: `mkdir build && cd build`
+4. generate the Makefiles in the build directory: `qmake ../src -r -spec win32-msvc2013`
 
-### Build Configuration
+### Build
+
+1. Open Visual Studio Command Prompt (2013) via start menu
+2. Execute `jom` in the build directory: `jom`
+
+### Copy Dependencies
+
+1. run `after-build` script in the build directory: `call ..\scripts\after-build.bat ../src %cd%`
+2. run `packaging` script in the build directory:
+  - build 32 bit:
+  ````
+  SET QTDIR=D:\Qt\Qt5.5.0\5.5\msvc2013
+  call ..\scripts\packaging.bat ../src %cd% TyLauncher C:/Windows/System32
+  ```
+  - build 64 bit:
+  ```
+  SET QTDIR=D:\Qt\Qt5.5.0\5.5\msvc2013_64
+  call ..\scripts\packaging.bat ../src %cd% TyLauncher C:/Windows/SysWOW64
+  ```
+
+---
+
+### Build Configuration in Qt Creator
+
+open `src/TyLauncher.pro`
 
 In Qt Creator `Projects`
 
@@ -87,3 +119,45 @@ In Qt Creator `Projects`
     `%{sourceDir} %{buildDir} %{CurrentProject:Name} C:/Windows/SysWOW64`
 
   - Working directory: `%{buildDir}`
+
+## Dependencies
+
+TyLauncher directory looks like this:
+```
+│  icudt54.dll
+│  icuin54.dll
+│  icuuc54.dll
+│  msvcp120.dll
+│  msvcr120.dll
+│  Qt5Core.dll
+│  Qt5Gui.dll
+│  Qt5Network.dll
+│  Qt5Svg.dll
+│  Qt5Widgets.dll
+│  TyLauncher.exe
+│
+├─imageformats
+│      qdds.dll
+│      qgif.dll
+│      qicns.dll
+│      qico.dll
+│      qjp2.dll
+│      qjpeg.dll
+│      qmng.dll
+│      qsvg.dll
+│      qtga.dll
+│      qtiff.dll
+│      qwbmp.dll
+│      qwebp.dll
+│
+├─language
+│      zh_CN.qm
+│
+├─platforms
+│      qwindows.dll
+│
+└─theme
+        oldTheme.qss
+        One Dark.qss
+        One Light.qss
+```
