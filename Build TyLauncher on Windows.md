@@ -136,6 +136,10 @@ TyLauncher directory looks like this:
 │  Qt5Widgets.dll
 │  TyLauncher.exe
 │
+├─bearer
+│      qgenericbearer.dll
+│      qnativewifibearer.dll
+│
 ├─imageformats
 │      qdds.dll
 │      qgif.dll
