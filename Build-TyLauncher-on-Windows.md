@@ -36,17 +36,18 @@ After the standard installation append the following line to your `PATH` environ
 1. run `after-build` script in the build directory: `call ..\scripts\after-build.bat ../src %cd%`
 2. run `packaging` script in the build directory:
   - build 32 bit:
-  ````
-  SET QTDIR=D:\Qt\Qt5.5.0\5.5\msvc2013
-  call ..\scripts\packaging.bat ../src %cd% TyLauncher C:/Windows/System32
-  ```
+    ````
+    SET QTDIR=D:\Qt\Qt5.5.0\5.5\msvc2013
+    call ..\scripts\packaging.bat ../src %cd% TyLauncher C:/Windows/System32
+    ```
   - build 64 bit:
-  ```
-  SET QTDIR=D:\Qt\Qt5.5.0\5.5\msvc2013_64
-  call ..\scripts\packaging.bat ../src %cd% TyLauncher C:/Windows/SysWOW64
-  ```
+    ```
+    SET QTDIR=D:\Qt\Qt5.5.0\5.5\msvc2013_64
+    call ..\scripts\packaging.bat ../src %cd% TyLauncher C:/Windows/SysWOW64
+    ```
 
 ---
+
 
 ### Build Configuration in Qt Creator
 
